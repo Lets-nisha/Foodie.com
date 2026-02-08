@@ -1,0 +1,550 @@
+ 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+    /* Header - Matches Foodie theme */
+    .navbar {
+      background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+      padding: 1rem 2rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(255,107,107,0.3);
+    }
+
+    .navbar-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .back-btn {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .back-btn:hover {
+    transform: scale(1.05);
+    }
+
+    /* Main Cart Section */
+    .cart {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .cart h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 0.5rem;
+      font-size: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .cart h2 i {
+      color: #ff6b6b;
+    }
+
+    .cart > p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+
+    /* Amazon-style Card Container */
+    .card-container {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Cart Items List - Amazon Card Style + SCROLLABLE */
+    #cartItems {
+      background: rgba(255, 255, 255, 0.699);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      
+      /* SCROLLABLE - Y-AXIS ONLY */
+      max-height: 50vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      
+      /* Custom Scrollbar - Amazon/Foodie Style */
+      scrollbar-width: thin;
+      scrollbar-color: #e4dcdc rgba(255,255,255,0.5);
+    }
+
+    #cartItems::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    #cartItems::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+    }
+
+    #cartItems::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+      border-radius: 10px;
+    }
+
+    #cartItems::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #e55a5a, #ffc107);
+    }
+
+    /* Individual Cart Item - Amazon-like Card */
+    .cart-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #943535;
+      transition: all 0.3s ease;
+      position: relative;
+      min-height: 120px;
+    }
+
+    .cart-item:hover {
+      background: rgba(255,107,107,0.05);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255,107,107,0.1);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Product Image */
+    .cart-item img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Item Details */
+    .cart-item-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-details h4 {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .cart-item-details p {
+      font-size: 1rem;
+      color: #ff6b6b;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-price-per {
+      font-size: 0.7rem;
+      color: #666;
+    }
+
+    /* Quantity Controls - Amazon Style */
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #fafaf898;
+      padding: 1rem;
+      border-radius: 50px;
+      border: 2px solid #e9ecef;
+      width: 150px;
+      height: 60px;
+    }
+
+    .quantity-btn {
+      width: 40px;
+      height: 30px;
+      border: none;
+      background: white;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #495057;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .quantity-btn:hover {
+      background: #ff6b6b;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .quantity {
+      font-weight: 600;
+      color: #333;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    /* Remove Button */
+    .remove-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(220,53,69,0.4);
+    }
+
+    .remove-btn:hover {
+      background: #c82333;
+      transform: scale(1.1);
+    }
+
+    /* Empty Cart State */
+   /* 🔥 ATTRACTIVE EMPTY CART - Foodie Style */
+.cart-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #666;
+  position: relative;
+  overflow: hidden;
+}
+
+.empty-cart-icon {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+.empty-cart-icon i {
+  font-size: 8rem;
+  color: #ff6b6b;
+  display: block;
+  filter: drop-shadow(0 10px 20px rgba(255,107,107,0.3));
+  animation: bounce 2s infinite;
+}
+
+.empty-emoji {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.cart-empty h3 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  animation: slideUp 0.8s ease;
+}
+
+.cart-empty p {
+  font-size: 1.3rem;
+  color: #666;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+  animation: slideUp 0.8s ease 0.2s both;
+}
+
+.empty-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+  color: white !important;
+  padding: 1.5rem 3rem !important;
+  border-radius: 50px !important;
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  box-shadow: 0 15px 35px rgba(255,107,107,0.4);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 80px !important;
+  max-width: 350px !important;
+  margin: 0 auto;
+  animation: slideUp 0.8s ease 0.4s both;
+}
+
+.empty-btn:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 25px 50px rgba(255,107,107,0.6);
+}
+
+.empty-btn:active {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.btn-wave {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.6s;
+}
+
+.empty-btn:hover .btn-wave {
+  left: 100%;
+}
+
+.empty-foods {
+  position: absolute;
+  bottom: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.5rem;
+  font-size: 2.5rem;
+  animation: foodsFloat 4s ease-in-out infinite;
+}
+
+.empty-foods span {
+  animation: bounceFood 2s infinite;
+}
+
+.empty-foods span:nth-child(2) { animation-delay: 0.2s; }
+.empty-foods span:nth-child(3) { animation-delay: 0.4s; }
+.empty-foods span:nth-child(4) { animation-delay: 0.6s; }
+
+/* ANIMATIONS */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-20px); }
+  60% { transform: translateY(-10px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+  50% { transform: translate(-50%, -50%) translateY(-10px); }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes foodsFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+@keyframes bounceFood {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .empty-cart-icon i {
+    font-size: 6rem;
+  }
+  
+  .empty-foods {
+    gap: 1rem;
+    font-size: 2rem;
+  }
+  
+  .empty-btn {
+    padding: 1.2rem 2.5rem !important;
+    font-size: 1.1rem !important;
+  }
+}
+
+
+    /* Cart Total Summary - Fixed Right Panel */
+    .cart-total {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 2rem;
+      height: fit-content;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      position: sticky;
+      top: 100px;
+    }
+
+    .cart-total h3 {
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-total h3 i {
+      color: #ff6b6b;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    #totalPrice {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ff6b6b;
+    }
+
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+      color: white;
+      text-decoration: none;
+      padding: 1.2rem;
+      border-radius: 16px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .checkout-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255,107,107,0.6);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .card-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .cart-total {
+        position: static;
+      }
+
+      #cartItems {
+        max-height: 60vh;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        min-height: 140px;
+      }
+
+      .quantity-controls {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .remove-btn {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+      }
+
+      .cart-item:hover {
+        padding: 1.5rem;
+      }
+
+      #cartItems {
+        max-height: 60vh;
+        padding: 1.5rem;
+      }
+    }
+
+    /* Loading Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cart-item {
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    .cart-item:nth-child(even) {
+      animation-delay: 0.1s;
+    }

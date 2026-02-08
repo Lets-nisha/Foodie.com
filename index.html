@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foodie | Food Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+ <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="#home" class="logo">
+        <i class="fas fa-utensils"></i> Foodie
+      </a>
+
+     
+
+      <nav class="nav" id="mainNav">
+        <a href="#home" class="nav-link">
+          <i class="fas fa-home"></i> Home
+        </a>
+
+        <div class="dropdown">
+          <span class="nav-link">
+            <i class="fas fa-list"></i> Categories ▾
+          </span>
+          <div class="dropdown-menu">
+            <a href="#"><i class="fas fa-pizza-slice"></i> Pizza</a>
+            <a href="#"><i class="fas fa-hamburger"></i> Burger</a>
+            <a href="#"><i class="fas fa-drumstick-bite"></i> Chinese</a>
+            <a href="#"><i class="fas fa-ice-cream"></i> Desserts</a>
+          </div>
+        </div>
+
+        <a href="menu.html" class="nav-link">
+          <i class="fas fa-utensils"></i> Menu
+        </a>
+
+        <a href="contact.html" class="nav-link" >
+          <i class="fas fa-phone"></i> Contact
+        </a>
+      </nav>
+ 
+
+      <div class="user">
+        <a href="login.html" class="login-btn">
+          <i class="fas fa-user"></i> Login
+        </a>
+        <a href="#" class="cart-btn" onclick="goToCart()">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cartCount">0</span>
+        </a>
+      </div>
+
+       <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>Delicious Food, Delivered Fast</h2>
+      
+      <div class="typing-text">
+        <span class="typed-text"></span>
+        <span class="cursor"></span>
+      </div>
+      
+      <div class="hero-buttons">
+        <button class="order-btn" onclick="startOrder()">
+          <i class="fas fa-utensils"></i>
+          
+          <span>Order Now</span>
+          <div class="btn-glow"></div>
+        </button>
+        <button class="explore-btn" onclick="GoTOMenu()">
+          <i class="fas fa-search"></i>
+          <span>Explore Menu</span>
+        </button>
+      </div>
+      
+      <div class="live-stats">
+        <div class="stat">
+          <span class="counter" data-target="1250">0</span>
+          <span>+ Orders Today</span>
+        </div>
+        <div class="stat">
+          <span class="counter" data-target="4.8">0</span>
+          <span>⭐ Rating</span>
+        </div>
+        <div class="stat">
+          <span class="counter" data-target="25">0</span>
+          <span>Min Delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu">
+    <h2>Popular Items</h2>
+    <div class="menu-grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=200&fit=crop" alt="Pepperoni Pizza">
+        <div class="card-body">
+          <h3>Pepperoni Pizza</h3>
+          <p class="price">₹450</p>
+          <button onclick="addToCart('Pepperoni Pizza', 450, this)">
+            <i class="fas fa-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&h=200&fit=crop" alt="Cheese Burger">
+        <div class="card-body">
+          <h3>Cheese Burger</h3>
+          <p class="price">₹250</p>
+          <button onclick="addToCart('Cheese Burger', 250, this)">
+            <i class="fas fa-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=200&fit=crop" alt="Double Burger">
+        <div class="card-body">
+          <h3>Double Burger</h3>
+          <p class="price">₹400</p>
+          <button onclick="addToCart('Double Burger', 400, this)">
+            <i class="fas fa-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+     
+
+     
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3><i class="fas fa-utensils"></i> Foodie</h3>
+        <p>Delicious food delivered to your doorstep.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#home"><i class="fas fa-home"></i> Home</a>
+        <a href="#menu"><i class="fas fa-utensils"></i> Menu</a>
+        <a href="contact.html" target="_blank"><i class="fas fa-phone"></i> Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="socials">
+          <span onclick="window.open('#')"><i class="fab fa-facebook"></i></span>
+          <span onclick="window.open('#')"><i class="fab fa-instagram"></i></span>
+          <span onclick="window.open('#')"><i class="fab fa-twitter"></i></span>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Foodie. All rights reserved.</p>
+  </footer>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>

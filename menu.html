@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍕 Foodie Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 50%, #ffd93d 100%);
+      min-height: 100vh;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .container {
+      height: 95vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 1500px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.97);
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    /* ENTRANCE ANIMATIONS */
+    .container {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 50%, #ffd93d 100%);
+      color: white;
+      padding: 20px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-section i {
+      font-size: 1.8rem;
+     
+      padding: 12px;
+      
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .back-btn {
+     color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.7rem 1.5rem;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .back-btn:hover {
+     transform: scale(1.05);
+    }
+
+    /* OFFER BANNER */
+    .offer-banner {
+      background: linear-gradient(135deg, #4ecdc4, #44a08d);
+      color: white;
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 0 0 20px 20px;
+      margin: 0;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* TABS */
+    .tabs {
+      background: rgba(255,255,255,0.92);
+      display: flex;
+      padding: 8px;
+      gap: 6px;
+      flex-shrink: 0;
+      border-bottom: 2px solid #f0f0f0;
+      backdrop-filter: blur(10px);
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.7);
+      border: 2px solid rgba(255,255,255,0.5);
+      padding: 12px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      color: #666;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.5s;
+    }
+
+    .tab-btn:hover::before {
+      left: 100%;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+      color: white;
+      border-color: rgba(255,107,107,0.8);
+      box-shadow: 0 8px 25px rgba(255,107,107,0.4);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(255,255,255,0.9);
+      transform: translateY(-1px) scale(1.01);
+    }
+
+    /* CONTENT */
+    .content {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .menu-tab {
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      display: none;
+      scrollbar-width: thin;
+      scrollbar-color: #ff6b6b rgba(255,255,255,0.5);
+    }
+
+    .menu-tab.active {
+      display: flex;
+    }
+
+    /* MENU ITEM ANIMATIONS */
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 18px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.6);
+      backdrop-filter: blur(5px);
+      opacity: 0;
+      transform: translateX(-50px) scale(0.95);
+    }
+
+    .menu-item.animate-in {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    .menu-item:hover {
+      background: white;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      transform: translateY(-8px) scale(1.02);
+      border-color: #ff6b6b;
+    }
+
+    .item-details h4 {
+      font-size: 1rem;
+      color: #2d3436;
+      font-weight: 600;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .item-details p {
+      font-size: 0.82rem;
+      color: #666;
+      margin: 0;
+    }
+
+    .price-section {
+      text-align: right;
+    }
+
+    .current-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ff6b6b;
+      display: block;
+      text-shadow: 0 1px 3px rgba(255,107,107,0.3);
+    }
+
+    .old-price {
+      font-size: 0.78rem;
+      color: #95a5a6;
+      text-decoration: line-through;
+    }
+
+    /* BADGE ANIMATIONS */
+    .badge {
+      background: linear-gradient(135deg, #ffd93d, #ffab00);
+      color: #2d3436;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      transform: scale(0.8);
+      transition: all 0.3s ease;
+    }
+
+    .offer-badge {
+      background: linear-gradient(135deg, #4ecdc4, #44a08d);
+      color: white;
+    }
+
+    .menu-item:hover .badge {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      body { padding: 5px; }
+      .header { padding: 15px 20px; }
+      .logo-text { font-size: 1.3rem; }
+      .logo-section i { font-size: 1.5rem; padding: 10px; }
+      .back-btn { padding: 10px 16px; font-size: 0.9rem; }
+      .menu-tab { padding: 15px; gap: 10px; }
+      .menu-item { padding: 12px 15px; }
+      .tabs { padding: 6px; }
+      .tab-btn { padding: 10px 8px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- NEW PROFESSIONAL HEADER -->
+    <div class="header">
+      <div class="logo-section">
+        <i class="fas fa-utensils"></i>
+        <div class="logo-text">Foodie</div>
+      </div>
+      <a href="index.html" class="back-btn">
+        <i class="fas fa-home"></i> Home
+      </a>
+    </div>
+
+    <!-- OFFER BANNER -->
+    <div class="offer-banner">
+      🔥 ₹500+ पर 1 FREE Item | Free Delivery ₹199+
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('pizza')">🍕 Pizza</button>
+      <button class="tab-btn" onclick="showTab('burger')">🍔 Burger</button>
+      <button class="tab-btn" onclick="showTab('chinese')">🍜 Chinese</button>
+      <button class="tab-btn" onclick="showTab('biryani')">🍛 Biryani</button>
+      <button class="tab-btn" onclick="showTab('momos')">🥟 Momos</button>
+      <button class="tab-btn" onclick="showTab('drinks')">🥤 Drinks</button>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <!-- PIZZA -->
+      <div id="pizza" class="menu-tab active">
+        <div class="menu-item">
+          <div class="item-details">
+            <h4>Margherita Pizza <span class="badge">Popular</span></h4>
+            <p>Tomato sauce, mozzarella, fresh basil</p>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹350</span>
+            <span class="old-price">₹420</span>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-details">
+            <h4>Pepperoni Pizza <span class="offer-badge">BOGO</span></h4>
+            <p>Spicy pepperoni, double cheese</p>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹450</span>
+            <span class="old-price">₹550</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BURGER -->
+      <div id="burger" class="menu-tab">
+        <div class="menu-item">
+          <div class="item-details">
+            <h4>Cheese Burger <span class="badge">Top Seller</span></h4>
+            <p>Juicy beef patty, cheddar cheese</p>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹250</span>
+            <span class="old-price">₹320</span>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-details">
+            <h4>Double Patty Burger</h4>
+            <p>Double beef patties, special sauce</p>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹400</span>
+            <span class="old-price">₹480</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHINESE -->
+      <div id="chinese" class="menu-tab">
+        <div class="menu-item">
+          <div class="item-details">
+            <h4>Chicken Fried Rice <span class="badge">Spicy</span></h4>
+            <p>Indo-Chinese style with egg</p>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹280</span>
+            <span class="old-price">₹340</span>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-details">
+            <h4>Chicken Manchurian</h4>
+            <p>Crispy chicken in manchurian gravy</p>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹320</span>
+            <span class="old-price">₹380</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIRYANI -->
+      <div id="biryani" class="menu-tab">
+        <div class="menu-item">
+          <div class="item-details">
+            <h4>Chicken Dum Biryani <span class="badge">Best Seller</span></h4>
+            <p>Hyderabadi style with raita</p>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹360</span>
+            <span class="old-price">₹420</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOMOS -->
+      <div id="momos" class="menu-tab">
+        <div class="menu-item">
+          <div class="item-details">
+            <h4>Chicken Momos (8 pcs) <span class="badge">Steamed</span></h4>
+            <p>With spicy red chutney</p>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹220</span>
+            <span class="old-price">₹280</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div id="drinks" class="menu-tab">
+        <div class="menu-item">
+          <div class="item-details">
+            <h4>Cold Coffee <span class="badge">Chilled</span></h4>
+            <p>Rich coffee with ice cream</p>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹120</span>
+            <span class="old-price">₹150</span>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-details">
+            <h4>Soft Drinks (250ml)</h4>
+            <p>Coke, Pepsi, Sprite</p>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/menu.js"></script>
+</body>
+</html>
